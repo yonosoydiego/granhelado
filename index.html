@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gran Helado - Un Mundo de Sabores</title> 
+	<link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --azul-fondo: #29b6f6;
+            --azul-oscuro: #0d47a1;
+            --rojo-principal: #e53935;
+            --rojo-oscuro: #b71c1c;
+            --blanco: #ffffff;
+            --texto-oscuro: #1a237e;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            /* Efecto de rayos de sol (Sunburst) */
+            background: radial-gradient(circle, var(--azul-fondo) 0%, #0288d1 100%);
+            color: var(--blanco);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Confeti flotante de fondo para dar alegría */
+        .confeti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--rojo-principal);
+            border-radius: 2px;
+            opacity: 0.7;
+            z-index: 0;
+            animation: caer 6s linear infinite;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            background: rgba(13, 71, 161, 0.2);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-nav {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            color: var(--blanco);
+            text-shadow: 2px 2px 0px var(--rojo-principal);
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--texto-oscuro);
+            transform: scale(1.1);
+        }
+
+        /* --- SECCIÓN HERO (BIENVENIDA) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bienvenidos {
+            font-family: 'Lilita One', cursive;
+            font-size: 2.5rem;
+            color: var(--texto-oscuro);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: aparecerSubir 0.8s forwards;
+        }
+
+        /* El logo gigante inflado de la imagen */
+        .logo-gigante {
+            font-family: 'Lilita One', cursive;
+            font-size: 7rem;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 20px 60px;
+            border-radius: 50px;
+            box-shadow: 
+                0 15px 0px var(--rojo-oscuro),
+                0 20px 25px rgba(0,0,0,0.3);
+            text-shadow: 4px 4px 0px var(--texto-oscuro);
+            transform: rotate(-3deg) scale(0);
+            animation: inflarLogo 1s 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            line-height: 0.9;
+            margin: 20px 0;
+        }
+
+        .slogan {
+            font-family: 'Lilita One', cursive;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--texto-oscuro);
+            padding: 5px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: aparecerSubir 0.8s 0.8s forwards;
+        }
+
+        .dosis-diaria {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            color: var(--texto-oscuro);
+            margin-top: 40px;
+            max-width: 600px;
+            text-transform: uppercase;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: aparecer 0.8s 1.2s forwards;
+        }
+
+        /* --- SECCIÓN NEGOCIOS / INFO --- */
+        .info-negocios {
+            background: var(--blanco);
+            color: #333;
+            padding: 80px 10%;
+            border-radius: 50px 50px 0 0;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 -15px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-negocios h2 {
+            font-family: 'Lilita One', cursive;
+            font-size: 3rem;
+            color: var(--rojo-principal);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .grid-beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .tarjeta {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 25px;
+            border: 3px dashed var(--azul-fondo);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        .tarjeta-icono {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .tarjeta h3 {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.6rem;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .tarjeta p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* --- BOTÓN WHATSAPP INTERACTIVO --- */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #25d366; /* Verde oficial WhatsApp */
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-family: 'Lilita One', cursive;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 0px #128c7e, 0 15px 25px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            margin: 30px auto;
+            display: flex;
+            max-width: 350px;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(4px);
+            box-shadow: 0 6px 0px #128c7e, 0 10px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(10px);
+            box-shadow: 0 0px 0px #128c7e;
+        }
+
+        .btn-whatsapp svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            margin-right: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--texto-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes inflarLogo {
+            0% { transform: rotate(-3deg) scale(0); }
+            70% { transform: rotate(-3deg) scale(1.1); }
+            100% { transform: rotate(-3deg) scale(1); }
+        }
+
+        @keyframes aparecerSubir {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes aparecer {
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); left: var(--x); }
+            100% { transform: translateY(110vh) rotate(360deg); left: var(--x); }
+        }
+
+        /* --- RESPONSIVO PARA MÓVILES --- */
+        @media (max-width: 768px) {
+            .logo-gigante { font-size: 4rem; padding: 15px 30px; }
+            .bienvenidos { font-size: 1.8rem; }
+            .slogan { font-size: 1.4rem; }
+            .dosis-diaria { font-size: 1.3rem; }
+            .info-negocios h2 { font-size: 2.2rem; }
+            nav { display: none; } /* En un diseño real haríamos un menú hamburguesa */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor-confeti"></div>
+
+    <header>
+        <div class="logo-nav">Gran Helado 🍦</div>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#negocios">Para tu Negocio</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h3 class="bienvenidos">BIENVENIDOS A</h3>
+        <h1 class="logo-gigante">GRAN<br>HELADO</h1>
+        <div class="slogan">Un Mundo de Sabores</div>
+        <h2 class="dosis-diaria">¡Tu nueva dosis diaria de felicidad ha llegado!</h2>
+    </section>
+
+    <section class="info-negocios" id="negocios">
+        <h2>¡Impulsa tu Negocio con Nosotros!</h2>
+        
+        <div class="grid-beneficios">
+            <div class="tarjeta">
+                <span class="tarjeta-icono">🤝</span>
+                <h3>Asesoría Personalizada</h3>
+                <p>¡No tienes que moverte! Nuestros asesores de ventas expertos visitan tu dirección para ofrecerte nuestro catálogo completo y ayudarte a elegir lo que más se vende.</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="tarjeta-icono">🍦</span>
+                <h3>Catálogo Premium</h3>
+                <p>Variedad increíble de sabores y formatos que tus clientes amarán. Calidad garantizada que genera clientes felices y recurrentes.</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="tarjeta-icono">❄️</span>
+                <h3>Congeladores Incluidos</h3>
+                <p>Te facilitamos congeladores bajo condiciones específicas para mantener el producto en su temperatura perfecta. ¡Nosotros nos encargamos del frío!</p>
+            </div>
+        </div>
+
+        <div style="text-align: center;" id="contacto">
+            <h3 style="font-family: 'Lilita One', sans-serif; font-size: 2rem; color: var(--texto-oscuro); margin-bottom: 10px;">¿Listo para empezar?</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Escríbenos hoy mismo y un asesor te visitará muy pronto.</p>
+            
+            <a href="https://wa.me/+584246111931?text=Hola!%20Estoy%20interesado%20en%20los%20productos%20de%20Gran%20Helado%20para%20mi%20negocio." class="btn-whatsapp" target="_blank">
+                <svg viewBox="0 0 448 512">
+                    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                </svg>
+                Contactar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Gran Helado - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Crear confeti de colores flotando de forma aleatoria en el fondo
+        const contenedor = document.getElementById('contenedor-confeti');
+        const colores = ['#e53935', '#ffffff', '#0d47a1', '#ffb300'];
+
+        for (let i = 0; i < 30; i++) {
+            const confeti = document.createElement('div');
+            confeti.classList.add('confeti');
+            
+            // Posiciones y retrasos aleatorios
+            confeti.style.setProperty('--x', Math.random() * 100 + 'vw');
+            confeti.style.animationDelay = Math.random() * 5 + 's';
+            confeti.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+            
+            // Tamaños aleatorios pequeños
+            const tamano = Math.random() * 8 + 6 + 'px';
+            confeti.style.width = tamano;
+            confeti.style.height = tamano;
+
+            contenedor.appendChild(confeti);
+        }
+    </script>
+</body>
+</html>
