@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gran Helado - Un Mundo de Sabores</title> 
+	<link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --azul-fondo: #29b6f6;
+            --azul-oscuro: #0d47a1;
+            --rojo-principal: #e53935;
+            --rojo-oscuro: #b71c1c;
+            --blanco: #ffffff;
+            --texto-oscuro: #1a237e;
+            --gris-claro: #f4f6f9;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, var(--azul-fondo) 0%, #0288d1 100%);
+            color: var(--blanco);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .confeti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--rojo-principal);
+            border-radius: 2px;
+            opacity: 0.7;
+            z-index: 0;
+            animation: caer 6s linear infinite;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            background: rgba(13, 71, 161, 0.2);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-nav {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            color: var(--blanco);
+            text-shadow: 2px 2px 0px var(--rojo-principal);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--texto-oscuro);
+            transform: scale(1.1);
+        }
+
+        .btn-admin-toggle {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 20px;
+            box-shadow: 0 4px 0 var(--rojo-oscuro);
+            transition: all 0.2s;
+        }
+
+        .btn-admin-toggle:hover {
+            background: var(--rojo-oscuro);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #7f0000;
+        }
+
+        /* --- SECCIÓN HERO (BIENVENIDA) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bienvenidos {
+            font-family: 'Lilita One', cursive;
+            font-size: 2.5rem;
+            color: var(--texto-oscuro);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: aparecerSubir 0.8s forwards;
+        }
+
+        .logo-gigante {
+            font-family: 'Lilita One', cursive;
+            font-size: 7rem;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 20px 60px;
+            border-radius: 50px;
+            box-shadow: 
+                0 15px 0px var(--rojo-oscuro),
+                0 20px 25px rgba(0,0,0,0.3);
+            text-shadow: 4px 4px 0px var(--texto-oscuro);
+            transform: rotate(-3deg) scale(0);
+            animation: inflarLogo 1s 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            line-height: 0.9;
+            margin: 20px 0;
+        }
+
+        .slogan {
+            font-family: 'Lilita One', cursive;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--texto-oscuro);
+            padding: 5px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: aparecerSubir 0.8s 0.8s forwards;
+        }
+
+        .dosis-diaria {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            color: var(--texto-oscuro);
+            margin-top: 40px;
+            max-width: 600px;
+            text-transform: uppercase;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: aparecer 0.8s 1.2s forwards;
+        }
+
+        /* --- SECCIÓN CATÁLOGO CLIENTE INTERACTIVO --- */
+        .catalogo-section {
+            background: #fff;
+            color: #333;
+            padding: 60px 5%;
+            border-radius: 50px 50px 0 0;
+            z-index: 2;
+            position: relative;
+        }
+
+        .titulo-seccion {
+            font-family: 'Lilita One', cursive;
+            font-size: 2.8rem;
+            color: var(--azul-oscuro);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .producto-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: #f0f0f0;
+            margin-bottom: 15px;
+        }
+
+        .producto-titulo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            margin-bottom: 8px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .producto-linea {
+            background: var(--azul-fondo);
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+            align-self: center;
+        }
+
+        .producto-precios {
+            display: flex;
+            justify-content: space-around;
+            background: var(--gris-claro);
+            padding: 8px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Controles de Pedido en la Tarjeta */
+        .controles-pedido {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .input-cantidad {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .btn-add-carrito {
+            flex: 1;
+            background: var(--azul-fondo);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #0288d1;
+            transition: all 0.2s;
+        }
+
+        .btn-add-carrito:hover {
+            background: #0288d1;
+            transform: translateY(1px);
+            box-shadow: 0 2px 0 #01579b;
+        }
+
+        /* --- SECCIÓN COMPOSICIÓN DEL CARRITO / FORMULARIO --- */
+        .seccion-carrito {
+            background: #fff;
+            color: #333;
+            padding: 40px 5%;
+            border-top: 3px dashed var(--azul-fondo);
+            display: none; /* Se muestra dinámicamente si hay productos */
+            z-index: 2;
+            position: relative;
+        }
+
+        .contenedor-carrito-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .lista-items-pedido {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+        }
+
+        .item-carrito-linea {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .btn-quitar-item {
+            background: none;
+            border: none;
+            color: var(--rojo-principal);
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* --- PANEL DE ADMINISTRACIÓN --- */
+        .panel-admin-container {
+            background: #fff;
+            color: #333;
+            padding: 50px 5%;
+            border-top: 4px solid var(--azul-oscuro);
+            display: none; 
+            z-index: 2;
+            position: relative;
+        }
+
+        .formulario-admin {
+            background: var(--gris-claro);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid #ddd;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-agregar {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 0 #1b5e20;
+        }
+
+        .btn-agregar:hover { background: #1b5e20; }
+        
+        .btn-danger {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .btn-danger:hover { background: #b71c1c; }
+
+        .tabla-scroll {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--azul-oscuro);
+            color: white;
+        }
+
+        /* --- SECCIÓN DE ASESORÍA Y CONGELADORES --- */
+        .seccion-comercial {
+            background: var(--gris-claro);
+            color: #333;
+            padding: 70px 8%;
+            border-radius: 50px 50px 0 0;
+            z-index: 2;
+            position: relative;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+
+        .titulo-comercial {
+            font-family: 'Lilita One', cursive;
+            font-size: 2.8rem;
+            color: var(--rojo-principal);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sub-comercial {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .bloques-comerciales {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .bloque-negocio {
+            background: #fff;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--azul-fondo);
+        }
+
+        .bloque-negocio.congelador-premium {
+            border-top: 6px solid var(--rojo-principal);
+            background: #fffdfd;
+        }
+
+        .bloque-negocio h3 {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bloque-negocio p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .lista-condiciones {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .lista-condiciones li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .lista-condiciones li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* --- BOTÓN WHATSAPP --- */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #25d366;
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-family: 'Lilita One', cursive;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 0px #128c7e, 0 15px 25px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            margin: 30px auto;
+            display: flex;
+            max-width: 380px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(4px);
+            box-shadow: 0 6px 0px #128c7e, 0 10px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(10px);
+            box-shadow: 0 0px 0px #128c7e;
+        }
+
+        .btn-whatsapp svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            margin-right: 15px;
+        }
+
+        footer {
+            background: var(--texto-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes inflarLogo {
+            0% { transform: rotate(-3deg) scale(0); }
+            70% { transform: rotate(-3deg) scale(1.1); }
+            100% { transform: rotate(-3deg) scale(1); }
+        }
+
+        @keyframes aparecerSubir {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes aparecer {
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); left: var(--x); }
+            100% { transform: translateY(110vh) rotate(360deg); left: var(--x); }
+        }
+
+        @media (max-width: 768px) {
+            .logo-gigante { font-size: 4rem; padding: 15px 30px; }
+            .bienvenidos { font-size: 1.8rem; }
+            .slogan { font-size: 1.4rem; }
+            .dosis-diaria { font-size: 1.3rem; }
+            nav a { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor-confeti"></div>
+
+    <header>
+        <div class="logo-nav">Gran Helado 🍦</div>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#oportunidad-negocio">Para tu Negocio</a>
+            <button class="btn-admin-toggle" onclick="abrirAdmin()">Admin</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h3 class="bienvenidos">BIENVENIDOS A</h3>
+        <h1 class="logo-gigante">GRAN<br>HELADO</h1>
+        <div class="slogan">Un Mundo de Sabores</div>
+        <h2 class="dosis-diaria">¡Tu nueva dosis diaria de felicidad ha llegado!</h2>
+    </section>
+
+    <section class="catalogo-section" id="catalogo">
+        <h2 class="titulo-seccion">Nuestro Catálogo</h2>
+        <div class="grid-productos" id="catalogo-productos-cuerpo">
+            </div>
+    </section>
+
+    <section class="seccion-carrito" id="panel-carrito">
+        <h2 class="titulo-seccion" style="color: var(--rojo-principal);">🛒 Tu Pedido Actual</h2>
+        
+        <div class="contenedor-carrito-layout">
+            <div class="formulario-admin" style="margin:0; width:100%;">
+                <h3 style="margin-bottom:15px; color:var(--azul-oscuro);">Datos del Cliente / Local</h3>
+                
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Nombre y Apellido</label>
+                    <input type="text" id="cart-nombre" placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Cédula de Identidad</label>
+                    <input type="text" id="cart-cedula" placeholder="Ej: V-12345678">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Dirección del Comercio</label>
+                    <input type="text" id="cart-direccion" placeholder="Ej: Av. Principal local 4B, Maracaibo">
+                </div>
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label>Tipo de Tarifa</label>
+                    <select id="cart-tipo-precio" onchange="actualizarInterfazCarrito()">
+                        <option value="mayorista">Precio Mayorista</option>
+                        <option value="minorista">Precio Detal (Minorista)</option>
+                    </select>
+                </div>
+                
+                <button class="btn-agregar" style="background:#25d366; box-shadow: 0 4px 0 #128c7e;" onclick="enviarPedidoWhatsApp()">
+                    🚀 Enviar Pedido por WhatsApp
+                </button>
+            </div>
+
+            <div class="lista-items-pedido">
+                <h3 style="color:var(--texto-oscuro); margin-bottom:15px; border-bottom:2px solid var(--azul-fondo); padding-bottom:5px;">Artículos</h3>
+                <div id="items-carrito-lista">
+                    </div>
+                <div style="margin-top:20px; text-align:right; font-size:1.4rem;">
+                    <strong>Total a Pagar: <span id="cart-total-monto" style="color:var(--rojo-principal); font-family:'Lilita One';">$0.00</span></strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion-comercial" id="oportunidad-negocio">
+        <h2 class="titulo-comercial">¡Hacemos Crecer Tu Comercio!</h2>
+        <p class="sub-comercial">Llevamos el mejor modelo de negocios de helados directamente a la puerta de tu local, minimizando tus riesgos y multiplicando tus ganancias diarias.</p>
+        
+        <div class="bloques-comerciales">
+            <div class="bloque-negocio">
+                <h3>🏃‍♂️ Vendedores de Calle Activos</h3>
+                <p>No tienes que preocuparte por viajar o realizar llamadas complicadas. Contamos con un <strong>equipo experto de asesores de calle</strong> que recorren las zonas comerciales de forma constante.</p>
+                <p>Nuestros asesores visitarán tu tienda o negocio personalmente para brindarte una atención preferencial, mostrarte el inventario de alta rotación en tiempo real y estructurar tu pedido de manera estratégica.</p>
+            </div>
+
+            <div class="bloque-negocio congelador-premium">
+                <h3>❄️ ¡Te Equipamos con un Congelador!</h3>
+                <p>Sabemos que la infraestructura del frío es clave. Por eso, tras un proceso rápido de <strong>verificación de factibilidad comercial</strong>, evaluamos la aprobación y entrega de un congelador de exhibición en comodato directo para tu negocio.</p>
+                <p>Para optar al beneficio del equipo, se toman en cuenta las siguientes pautas básicas:</p>
+                <ul class="lista-condiciones">
+                    <li>Ubicación comercial estratégica y con alto flujo peatonal.</li>
+                    <li>Compromiso formal de exclusividad para la venta de nuestras marcas de helados.</li>
+                    <li>Cumplimiento estricto de un volumen mínimo acordado de compras semanales.</li>
+                    <li>Garantizar un espacio físico óptimo, seguro y con conexión eléctrica estable.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <h3 style="font-family: 'Lilita One', sans-serif; font-size: 2rem; color: var(--texto-oscuro); margin-bottom: 10px;">¿Deseas una visita en tu local o solicitar el congelador?</h3>
+            <p style="font-size: 1.1rem; color: #444; margin-bottom: 25px;">Presiona el botón de abajo y escribe a nuestra central para agendar tu ruta de asesoría.</p>
+            
+            <a href="https://wa.me/+584246111931?text=Hola!%20Deseo%20la%20visita%20de%20un%20asesor%20de%20calle%20y%20conocer%20las%20condiciones%20para%20el%20congelador." class="btn-whatsapp" target="_blank">
+                <svg viewBox="0 0 448 512">
+                    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                </svg>
+                Contactar Asesor por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <section class="panel-admin-container" id="panel-admin">
+        <h2 class="titulo-seccion" style="color: var(--rojo-principal);">Panel de Gestión (Inventario Local)</h2>
+        
+        <div class="formulario-admin">
+            <h3 style="margin-bottom:15px; color: var(--azul-oscuro)">Agregar o Editar Producto</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Código del Producto</label>
+                    <input type="text" id="admin-codigo" placeholder="Ej: 001">
+                </div>
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="admin-producto" placeholder="Ej: Tinita Chocolisimo">
+                </div>
+                <div class="form-group">
+                    <label>Línea / Marca</label>
+                    <input type="text" id="admin-linea" placeholder="Ej: HELADOS CALI">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Precio Mayorista ($)</label>
+                    <input type="number" step="0.0001" id="admin-p-mayor" placeholder="0.5880">
+                </div>
+                <div class="form-group">
+                    <label>Precio Minorista ($)</label>
+                    <input type="number" step="0.0001" id="admin-p-minor" placeholder="0.6821">
+                </div>
+                <div class="form-group">
+                    <label>Imagen del Producto</label>
+                    <input type="file" id="admin-imagen" accept="image/*">
+                </div>
+            </div>
+            <button class="btn-agregar" onclick="guardarProducto()">Guardar / Procesar Producto</button>
+        </div>
+
+        <h3 style="margin: 20px 0 10px 0; color: var(--texto-oscuro);">Productos Registrados</h3>
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Miniatura</th>
+                        <th>Producto</th>
+                        <th>Línea</th>
+                        <th>P. Mayorista</th>
+                        <th>P. Minorista</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-admin-cuerpo">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Gran Helado - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // --- BASE DE DATOS INICIAL ---
+        let baseDeDatos = JSON.parse(localStorage.getItem('gran_helado_db')) || [
+            { codigo: "001", producto: "Tinita chocolisimo", linea: "HELADOS CALI", mayorista: 0.5880, minorista: 0.6821, imagen: "" },
+            { codigo: "002", producto: "Tinita chocomantecado", linea: "HELADOS CALI", mayorista: 0.5880, minorista: 0.6821, imagen: "" },
+            { codigo: "003", producto: "Tinita sensacion", linea: "HELADOS CALI", mayorista: 0.5880, minorista: 0.6821, imagen: "" },
+            { codigo: "006", producto: "Max polet", linea: "HELADOS CALI", mayorista: 1.3500, minorista: 1.5660, imagen: "" }
+        ];
+
+        // --- ARREGLO EN MEMORIA DEL CARRITO ---
+        let carrito = [];
+
+        // --- RENDERIZADO DEL CATÁLOGO DEL CLIENTE INTERACTIVO ---
+        function renderizarMenu() {
+            const contenedor = document.getElementById('catalogo-productos-cuerpo');
+            contenedor.innerHTML = '';
+
+            if(baseDeDatos.length === 0) {
+                contenedor.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1; padding: 20px; font-size: 1.2rem; color:#666;">No hay productos disponibles actualmente.</p>`;
+                return;
+            }
+
+            baseDeDatos.forEach(p => {
+                const card = document.createElement('div');
+                card.classList.add('producto-card');
+
+                const imgSrc = p.imagen && p.imagen.trim() !== "" ? p.imagen : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>";
+
+                card.innerHTML = `
+                    <img src="${imgSrc}" class="producto-img" alt="${p.producto}">
+                    <div class="producto-titulo">${p.producto}</div>
+                    <div class="producto-linea">${p.linea}</div>
+                    <div class="producto-precios">
+                        <div><strong>Mayor:</strong> <span style="color:#2e7d32;">$${parseFloat(p.mayorista).toFixed(2)}</span></div>
+                        <div><strong>Detal:</strong> <span style="color:#b71c1c;">$${parseFloat(p.minorista).toFixed(2)}</span></div>
+                    </div>
+                    <div class="controles-pedido">
+                        <input type="number" min="1" value="1" id="cant-${p.codigo}" class="input-cantidad">
+                        <button class="btn-add-carrito" onclick="agregarAlCarrito('${p.codigo}')">Añadir ➕</button>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        // --- LÓGICA INTERACTIVA DEL CARRITO ---
+        function agregarAlCarrito(codigo) {
+            const producto = baseDeDatos.find(p => p.codigo === codigo);
+            const inputCant = document.getElementById(`cant-${codigo}`);
+            const cantidad = parseInt(inputCant.value) || 1;
+
+            if (!producto) return;
+
+            // Validar si ya existe en el carrito para sumar la cantidad
+            const itemExistente = carrito.find(item => item.codigo === codigo);
+            if (itemExistente) {
+                itemExistente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    codigo: producto.codigo,
+                    producto: producto.producto,
+                    linea: producto.linea,
+                    mayorista: producto.mayorista,
+                    minorista: producto.minorista,
+                    cantidad: cantidad
+                });
+            }
+
+            // Resetear input a 1
+            inputCant.value = 1;
+
+            // Mostrar el panel del carrito y actualizar interfaz
+            document.getElementById('panel-carrito').style.display = 'block';
+            actualizarInterfazCarrito();
+        }
+
+        function quitarDelCarrito(codigo) {
+            carrito = carrito.filter(item => item.codigo !== codigo);
+            actualizarInterfazCarrito();
+            
+            // Si el carrito queda vacío, ocultamos la sección del pedido automáticamente
+            if (carrito.length === 0) {
+                document.getElementById('panel-carrito').style.display = 'none';
+            }
+        }
+
+        function actualizarInterfazCarrito() {
+            const listaContenedor = document.getElementById('items-carrito-lista');
+            const totalContenedor = document.getElementById('cart-total-monto');
+            const tipoPrecio = document.getElementById('cart-tipo-precio').value;
+
+            listaContenedor.innerHTML = '';
+            let acumuladoTotal = 0;
+
+            carrito.forEach(item => {
+                // Evaluamos qué precio usar según la selección del cliente/vendedor
+                const precioUsado = tipoPrecio === 'mayorista' ? item.mayorista : item.minorista;
+                const subtotal = precioUsado * item.cantidad;
+                acumuladoTotal += subtotal;
+
+                const div = document.createElement('div');
+                div.classList.add('item-carrito-linea');
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.cantidad}x</strong> ${item.producto} 
+                        <br><span style="font-size:0.85rem; color:#666;">(${item.linea}) - c/u: $${parseFloat(precioUsado).toFixed(4)}</span>
+                    </div>
+                    <div>
+                        <strong>$${subtotal.toFixed(2)}</strong>
+                        <button class="btn-quitar-item" onclick="quitarDelCarrito('${item.codigo}')">❌</button>
+                    </div>
+                `;
+                listaContenedor.appendChild(div);
+            });
+
+            totalContenedor.innerText = `$${acumuladoTotal.toFixed(2)}`;
+        }
+
+        // --- ENVIAR RESUMEN POR WHATSAPP ---
+        function enviarPedidoWhatsApp() {
+            const nombre = document.getElementById('cart-nombre').value.trim();
+            const cedula = document.getElementById('cart-cedula').value.trim();
+            const direccion = document.getElementById('cart-direccion').value.trim();
+            const tipoPrecio = document.getElementById('cart-tipo-precio').value.toUpperCase();
+
+            if (!nombre || !cedula || !direccion) {
+                alert("❌ Por favor, rellena todos los datos requeridos (Nombre, Cédula y Dirección) para poder procesar el pedido.");
+                return;
+            }
+
+            if (carrito.length === 0) {
+                alert("El carrito está vacío.");
+                return;
+            }
+
+            // Construcción del cuerpo del mensaje ordenadamente
+            let mensaje = `🍦 *NUEVO PEDIDO - GRAN HELADO* 🍦\n\n`;
+            mensaje += `👤 *Cliente:* ${nombre}\n`;
+            mensaje += `🪪 *Cédula/RIF:* ${cedula}\n`;
+            mensaje += `📍 *Dirección:* ${direccion}\n`;
+            mensaje += `🏷️ *Tarifa Aplicada:* ${tipoPrecio}\n`;
+            mensaje += `-------------------------------------------\n\n`;
+
+            let totalFinal = 0;
+            carrito.forEach((item, index) => {
+                const precioUsado = tipoPrecio === 'MAYORISTA' ? item.mayorista : item.minorista;
+                const subtotal = precioUsado * item.cantidad;
+                totalFinal += subtotal;
+                
+                mensaje += `${index + 1}) *${item.cantidad} x ${item.producto}*\n`;
+                mensaje += `    Cod: ${item.codigo} | Marca: ${item.linea}\n`;
+                mensaje += `    Subtotal: $${subtotal.toFixed(2)}\n\n`;
+            });
+
+            mensaje += `-------------------------------------------\n`;
+            mensaje += `💰 *TOTAL NETO A PAGAR: $${totalFinal.toFixed(2)}*`;
+
+            // Codificar el texto plano para URLs de navegación segura
+            const urlWhatsApp = `https://wa.me/+584246111931?text=${encodeURIComponent(mensaje)}`;
+            
+            // Redireccionar al chat oficial abriendo pestaña nueva
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        // --- AUTENTICACIÓN SIN ERRORES PARA EL BOTÓN ADMIN ---
+        function abrirAdmin() {
+            const usuarioIngresado = prompt("🔒 Acceso de Seguridad de Gran Helado.\nPor favor, ingresa tu usuario administrador:");
+            if (usuarioIngresado === null) return;
+
+            if (usuarioIngresado.trim().toUpperCase() !== "ADMIN") {
+                alert("❌ Usuario incorrecto. Acceso estrictamente denegado.");
+                return;
+            }
+
+            const claveIngresada = prompt("Ingresa la clave numérica secreta:");
+            if (claveIngresada === null) return;
+
+            if (claveIngresada !== "31252505") {
+                alert("❌ Contraseña inválida. Acceso denegado.");
+                return;
+            }
+
+            const panel = document.getElementById('panel-admin');
+            panel.style.display = 'block';
+            renderizarTablaAdmin();
+            window.scrollTo({ top: panel.offsetTop - 80, behavior: 'smooth' });
+        }
+
+        // --- RENDERIZAR TABLA INTERNA EN PANEL ADMIN ---
+        function renderizarTablaAdmin() {
+            const cuerpo = document.getElementById('tabla-admin-cuerpo');
+            cuerpo.innerHTML = '';
+
+            baseDeDatos.forEach(p => {
+                const tr = document.createElement('tr');
+                let miniatura = `<span style="color:#999; font-size:0.85rem;">Sin Foto</span>`;
+                if (p.imagen && p.imagen.trim() !== "") {
+                    miniatura = `<img src="${p.imagen}" style="width:45px; height:45px; object-fit:cover; border-radius:6px; border:1px solid #ccc;">`;
+                }
+
+                const pMayor = parseFloat(p.mayorista) || 0;
+                const pMinor = parseFloat(p.minorista) || 0;
+
+                tr.innerHTML = `
+                    <td><strong>${p.codigo}</strong></td>
+                    <td style="text-align:center;">${miniatura}</td>
+                    <td>${p.producto}</td>
+                    <td><span style="font-size:0.9rem; font-weight:bold; color:var(--azul-oscuro);">${p.linea}</span></td>
+                    <td>$${pMayor.toFixed(4)}</td>
+                    <td>$${pMinor.toFixed(4)}</td>
+                    <td>
+                        <button class="btn-agregar" style="background-color: var(--azul-oscuro); padding: 5px 10px; font-size: 0.85rem; width:auto; display:inline-block; margin-right:4px; box-shadow:0 2px 0 #072d6b;" 
+                            onclick="cargarProductoFormulario('${p.codigo}', \`${p.producto.replace(/"/g, '&quot;')}\`, '${p.linea}', ${pMayor}, ${pMinor})">
+                            Editar
+                        </button>
+                        <button class="btn-danger" onclick="eliminarProducto('${p.codigo}')">Eliminar</button>
+                    </td>
+                `;
+                cuerpo.appendChild(tr);
+            });
+        }
+
+        function cargarProductoFormulario(codigo, producto, linea, mayorista, minorista) {
+            document.getElementById('admin-codigo').value = codigo;
+            document.getElementById('admin-producto').value = producto;
+            document.getElementById('admin-linea').value = linea;
+            document.getElementById('admin-p-mayor').value = mayorista;
+            document.getElementById('admin-p-minor').value = minorista;
+            window.scrollTo({ top: document.getElementById('panel-admin').offsetTop - 80, behavior: 'smooth' });
+        }
+
+        function guardarProducto() {
+            const codigo = document.getElementById('admin-codigo').value.trim();
+            const producto = document.getElementById('admin-producto').value.trim();
+            const linea = document.getElementById('admin-linea').value.trim().toUpperCase();
+            const pMayor = parseFloat(document.getElementById('admin-p-mayor').value);
+            const pMinor = parseFloat(document.getElementById('admin-p-minor').value);
+            const inputImagen = document.getElementById('admin-imagen');
+
+            if (!codigo || !producto || !linea || isNaN(pMayor) || isNaN(pMinor)) {
+                alert("Por favor rellene todos los campos de texto y numéricos de forma válida.");
+                return;
+            }
+
+            const procesarYGuardar = (imagenBase64) => {
+                const index = baseDeDatos.findIndex(p => p.codigo === codigo);
+
+                if (index > -1) {
+                    baseDeDatos[index].producto = producto;
+                    baseDeDatos[index].linea = linea;
+                    baseDeDatos[index].mayorista = pMayor;
+                    baseDeDatos[index].minorista = pMinor;
+                    if (imagenBase64) {
+                        baseDeDatos[index].imagen = imagenBase64;
+                    }
+                } else {
+                    baseDeDatos.push({
+                        codigo: codigo,
+                        producto: producto,
+                        linea: linea,
+                        mayorista: pMayor,
+                        minorista: pMinor,
+                        imagen: imagenBase64 || ""
+                    });
+                }
+
+                localStorage.setItem('gran_helado_db', JSON.stringify(baseDeDatos));
+                alert("¡Producto procesado y guardado de manera exitosa!");
+                
+                document.getElementById('admin-codigo').value = '';
+                document.getElementById('admin-producto').value = '';
+                document.getElementById('admin-linea').value = '';
+                document.getElementById('admin-p-mayor').value = '';
+                document.getElementById('admin-p-minor').value = '';
+                inputImagen.value = '';
+
+                renderizarMenu();
+                renderizarTablaAdmin();
+            };
+
+            if (inputImagen.files && inputImagen.files[0]) {
+                const lector = new FileReader();
+                lector.onload = function(e) {
+                    procesarYGuardar(e.target.result);
+                };
+                lector.readAsDataURL(inputImagen.files[0]);
+            } else {
+                procesarYGuardar(null);
+            }
+        }
+
+        function eliminarProducto(codigo) {
+            if (confirm(`¿Estás seguro de que deseas eliminar permanentemente el producto con código ${codigo}?`)) {
+                baseDeDatos = baseDeDatos.filter(p => p.codigo !== codigo);
+                localStorage.setItem('gran_helado_db', JSON.stringify(baseDeDatos));
+                renderizarMenu();
+                renderizarTablaAdmin();
+            }
+        }
+
+        // --- EFECTO DE CONFETI ---
+        const contenedor = document.getElementById('contenedor-confeti');
+        const colores = ['#e53935', '#ffffff', '#0d47a1', '#ffb300'];
+
+        for (let i = 0; i < 30; i++) {
+            const confeti = document.createElement('div');
+            confeti.classList.add('confeti');
+            confeti.style.setProperty('--x', Math.random() * 100 + 'vw');
+            confeti.style.animationDelay = Math.random() * 5 + 's';
+            confeti.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+            const tamano = Math.random() * 8 + 6 + 'px';
+            confeti.style.width = tamano;
+            confeti.style.height = tamano;
+            contenedor.appendChild(confeti);
+        }
+
+        window.onload = function() {
+            renderizarMenu();
+        };
+    </script>
+</body>
+</html>
